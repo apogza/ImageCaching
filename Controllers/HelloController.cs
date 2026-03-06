@@ -13,13 +13,12 @@ public class HelloController : ControllerBase
     {
         _fileService = fileService;
     }
-
-    [ResponseCache(Duration = 31556952)]
     [HttpGet("rg")]
     public async Task GetFirstImage()
     {
         string filename = "ibanez-rg.png";
         long timeTicks = _fileService.GetTimeTicks(filename);
+        Response.Headers.CacheControl = "Cache-Control: max-age=5000, immutable";
 
         using var fs = _fileService.GetStream(filename);
         if (fs == null)
